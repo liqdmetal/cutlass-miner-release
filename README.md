@@ -2,75 +2,32 @@
   <img src="branding/cutlass-miner-lockup-1024.png" alt="Cutlass Miner" width="512">
 </p>
 
-# Cutlass Miner — Pearl & KawPow
+# Cutlass Miner 1.8.0
 
-Multi-algorithm GPU miner for NVIDIA RTX 30-, 40- and 50-series cards
-(sm_86 / sm_89 / sm_120). One download: the executable carries a native kernel
-for each generation and picks the right one for the card it finds. Single
-self-contained executable — no Python or CUDA toolkit install required.
+**Windows x64 | NVIDIA RTX | closed source | fixed 2% developer fee**
 
-## Algorithms
+[Download the Windows ZIP](https://github.com/liqdmetal/cutlass-miner-release/releases/download/v1.8.0/cutlass-miner-v1.8.0-win-x64.zip) | [SHA-256 file](https://github.com/liqdmetal/cutlass-miner-release/releases/download/v1.8.0/cutlass-miner-v1.8.0-win-x64.zip.sha256)
 
-| engine | coin | status |
-|---|---|---|
-| `pearl-v3` | Pearl (PRL) | live-qualified, 24/7 |
-| `kawpow` | Ravencoin (RVN) | live-qualified, pool-accepted shares |
+Use the ZIP named `cutlass-miner-v1.8.0-win-x64.zip`. GitHub's automatic source archives contain documentation and branding only.
 
-## Requirements
-- Windows 10/11 (x64)
-- NVIDIA **RTX 30-, 40- or 50-series** GPU (sm_86 / sm_89 / sm_120)
-- NVIDIA driver 580 or newer
+| Engine | Cards | Edit your wallet in | Run |
+|---|---|---|---|
+| Pearl | RTX 30, 40, 50 | `config.json` | `mine.cmd` or `mine-rtx50.cmd` on RTX 50 |
+| Quantus | RTX 30, 40, 50 | `config-quantus.json` | `mine-quantus.cmd` |
+| NOID | RTX 50 only | `config-noid.json` | `mine-noid.cmd` |
 
-A card outside those three architectures is refused at startup with an explicit
-message rather than running a mismatched kernel.
+Requires Windows 10 or 11 x64 and NVIDIA driver 580 or newer. Extract the entire ZIP and read the bundled README, including the GPU sharing instructions. Pearl qualification is ongoing. Its launchers supply the required `--experimental` flag. The Windows executable is unsigned.
 
-## Setup
-1. Open `config.json`.
-2. Replace `PASTE_YOUR_PRL_WALLET_HERE` with your Pearl wallet address
-   (`prl1...`).
-3. (Optional) set `worker` to a label for the pool dashboard.
-4. Save.
+This release adds automatic Pearl grid selection, Quantus recovery for dense scans, and optional pool overlap. Windows loopback checks covered Pearl and Quantus on an RTX 5080. Long-run pool performance remains unverified. No double-digit speedup is claimed.
 
-## Run
-Double-click **`mine.cmd`** (or run it from a terminal). It starts the miner at
-grid 32768 and streams pool status to the console. Stop with Ctrl+C.
+KawPow is no longer bundled. For Linux or Ravencoin, see [the older 1.4.5 release](https://github.com/liqdmetal/cutlass-miner-release/releases/tag/v1.4.5).
 
-## Config notes
-- `--pearl-grid 32768` is the **maximum** supported grid (4096/8192/16384/
-  32768). Larger = more sustained intensity (higher wattage, more shares).
-- `--pearl-budget-mib 1024` sets the VRAM budget for the search workspace.
-- `batch_seconds` = how often the pool batch is flushed.
+Verify the ZIP in PowerShell with `Get-FileHash .\cutlass-miner-v1.8.0-win-x64.zip -Algorithm SHA256`. The expected SHA-256 is
 
-## Measured on
-The grid/depth configuration in this drop was tuned on an **RTX 5080** and
-checked on an RTX 5090. The RTX 30- and 40-series kernels are measured on real
-cards: an **RTX 3090** runs 143.7M candidates/s at grid 16384, and an
-**RTX 4060** about 40.5M at grid 4096. Both needed the GEMM's register budget
-capped at 128 so two CTAs fit per SM, which is what this build does; it is
-worth roughly +16% on Ampere and +20% on Ada over the previous build, and
-nothing measurable on 50-series (125 registers already).
+```text
+46adaa8900f7f3414fbe00cb2ba1b292415afce395900153922eba303dc8fca4
+```
 
-## Auto-mining OS (HiveOS / Minerstat / RaveOS / MMPOS / SMOS / MinerOS)
-Cutlass Miner ships custom-miner packages for auto-mining operating systems:
-a HiveOS-style tarball (`cutlassminer_custom-<ver>.tar.gz`) for HiveOS,
-Minerstat, RaveOS and MMPOS, and an SMOS-style zip
-(`cutlassminer-<ver>.zip`) for SimpleMining OS and MinerOS. Wallet/pool/worker
-are set in the OS web UI, and the miner picks the right kernel for the card
-automatically.
+See [LICENSE.txt](https://github.com/liqdmetal/cutlass-miner-release/blob/main/LICENSE-v1.8.0.txt) and THIRD-PARTY-NOTICES.txt in the package for redistribution terms.
 
-Full step-by-step: **[`HIVEOS.md`](HIVEOS.md)**.
-
-## Fee
-A fixed **2% dev fee** is baked into `pearl-miner.exe` (paid to the developer
-wallet on accepted shares). It is not configurable from `config.json`; a `fee`
-field in the config is rejected.
-
-## Warranty
-Provided as-is. Mining consumes significant power and generates heat; monitor
-your GPU. No guarantee of profitability — returns depend on pool difficulty,
-coin price, and your electricity cost.
-
-## Branding
-Logo and brand assets live in [`branding/`](branding/) — see
-[`branding/BRAND.md`](branding/BRAND.md) for sizes, usage, and rules.
-Strictly monochrome (black `#000000` / white `#ffffff`), no exceptions.
+[Website](https://cutlass.cc/) | [Archived setup guide](README-legacy.md) | [Mining OS guide](HIVEOS.md)

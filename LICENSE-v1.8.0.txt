@@ -1,0 +1,51 @@
+CUTLASS MINER v1.8.0 — LICENSE
+
+Copyright (c) 2026 Cutlass Miner. All rights reserved.
+
+GRANT
+Subject to the terms below, you are granted a free, non-exclusive, worldwide
+licence to use, run, copy and redistribute unmodified copies of this software
+(the "Software": pearl-miner.exe and every file in this package) for any lawful
+purpose, including commercial mining, provided you keep this licence,
+THIRD-PARTY-NOTICES.txt and all copyright notices with every copy.
+
+RESTRICTIONS
+- You may not sell the Software by itself as your own product or remove or
+  alter the licence, third-party notices or attributions.
+- You may not modify, wrap or rebrand the Software, or present a modified
+  version as the official release.
+- You may not reverse engineer, decompile or disassemble the closed-source
+  binaries (pearl-miner.exe, pearl_workspace.dll, quantus_workspace.dll,
+  noid_prod*.dll, tenero-miner.exe), except to the extent applicable law or a
+  third-party licence grants that right.
+- This licence does not authorise use where mining is unlawful.
+
+DEVELOPER FEE
+The Software includes a built-in developer fee of 2% on the engines that
+collect it, as described in the release notes and README. It is paid to the
+developer wallet on accepted shares and is not configurable from config.json.
+
+THIRD-PARTY COMPONENTS
+The Software includes third-party components under their own licences, listed
+with full texts in THIRD-PARTY-NOTICES.txt. Those licences govern those
+components and prevail over this file where they conflict. In particular:
+- Quantus mining kernel: Apache License 2.0 (Quantus Network contributors).
+- Pearl proof module: ISC License (Pearl Research Labs; The Decred developers).
+- NVIDIA CUDA runtime compiler files: nvrtc64_130_0.dll and
+  nvrtc-builtins64_134.dll on Windows; libnvrtc.so.13 and
+  libnvrtc-builtins.so.13.4 on Linux, when bundled. Copyright NVIDIA
+  Corporation; licensed under the NVIDIA CUDA Toolkit End User License
+  Agreement (https://docs.nvidia.com/cuda/eula/), redistributed unmodified.
+  They are provided only for use by this software. You may not
+  redistribute them separately, or modify, reverse engineer, decompile or
+  disassemble them, except as that agreement allows. NVIDIA and its licensors
+  keep all rights not expressly granted.
+- Python 3.12 runtime and bundled Python packages: PSF, MIT, BSD and Apache
+  licences, listed in THIRD-PARTY-NOTICES.txt.
+
+WARRANTY DISCLAIMER
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE
+USE OF THE SOFTWARE.
