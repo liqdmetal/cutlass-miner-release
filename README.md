@@ -2,13 +2,39 @@
   <img src="branding/cutlass-miner-lockup-1024.png" alt="Cutlass Miner" width="512">
 </p>
 
-# Cutlass Miner 1.8.0
+# Cutlass Miner v1.8.1
 
-**Windows x64 | NVIDIA RTX | closed source | fixed 2% developer fee**
+NVIDIA RTX 30, 40 and 50 series ? Closed source ? 2% developer fee
 
-[Download the Windows ZIP](https://github.com/liqdmetal/cutlass-miner-release/releases/download/v1.8.0/cutlass-miner-v1.8.0-win-x64.zip) | [SHA-256 file](https://github.com/liqdmetal/cutlass-miner-release/releases/download/v1.8.0/cutlass-miner-v1.8.0-win-x64.zip.sha256)
+| Platform | Download | Verify |
+|---|---|---|
+| Windows x64 | [cutlass-miner-v1.8.1-win-x64.zip](https://github.com/liqdmetal/cutlass-miner-release/releases/download/v1.8.1/cutlass-miner-v1.8.1-win-x64.zip) | [SHA-256](https://github.com/liqdmetal/cutlass-miner-release/releases/download/v1.8.1/cutlass-miner-v1.8.1-win-x64.zip.sha256) |
+| Linux x86_64 | [cutlass-miner-v1.8.1-linux-x86_64.tar.gz](https://github.com/liqdmetal/cutlass-miner-release/releases/download/v1.8.1/cutlass-miner-v1.8.1-linux-x86_64.tar.gz) | [SHA-256](https://github.com/liqdmetal/cutlass-miner-release/releases/download/v1.8.1/cutlass-miner-v1.8.1-linux-x86_64.tar.gz.sha256) |
+| HiveOS custom miner | [cutlassminer-1.8.1.tar.gz](https://github.com/liqdmetal/cutlass-miner-release/releases/download/v1.8.1/cutlassminer-1.8.1.tar.gz) | [SHA-256](https://github.com/liqdmetal/cutlass-miner-release/releases/download/v1.8.1/cutlassminer-1.8.1.tar.gz.sha256) |
 
-Use the ZIP named `cutlass-miner-v1.8.0-win-x64.zip`. GitHub's automatic source archives contain documentation and branding only.
+**Linux and HiveOS require x86_64, glibc 2.39 or newer and a CUDA 13.4-compatible NVIDIA driver.** Check with `getconf GNU_LIBC_VERSION`. Older HiveOS images will need an OS upgrade. These are preview builds with Pearl d4 and Quantus. They passed packaging and CLI checks. Live Linux GPU mining and a physical HiveOS rig remain unverified.
+
+[HiveOS flight sheet setup](https://github.com/liqdmetal/cutlass-miner-release/blob/main/HIVEOS.md) ? [All releases](https://github.com/liqdmetal/cutlass-miner-release/releases)
+
+Choose the binary archive above. The automatic GitHub source archives contain only the public documentation and branding.
+
+## Linux quick start
+
+Download the Linux archive and its checksum to one directory. Run the following there.
+
+```bash
+sha256sum -c cutlass-miner-v1.8.1-linux-x86_64.tar.gz.sha256 &&
+tar xzf cutlass-miner-v1.8.1-linux-x86_64.tar.gz &&
+cd cutlass-miner-v1.8.1-linux-x86_64
+```
+
+For Pearl, replace the wallet placeholder in `config.json`, check the pool and worker, then run `./pearl-miner validate --config config.json` and `./mine.sh --seconds 60`. Use `./mine.sh` for continuous mining.
+
+For Quantus, copy `config.json` to `config-quantus.json`. Set `engine` to `quantus` and enter your Quantus wallet and pool. Run `./pearl-miner validate --config config-quantus.json` before `./pearl-miner run --config config-quantus.json --experimental`. Use the bundled README for runtime settings. KawPow is excluded.
+
+## Windows quick start
+
+Extract the entire ZIP on Windows 10 or 11 x64 with NVIDIA driver 580 or newer. Replace the wallet placeholder and check your pool before launching. The executable is unsigned.
 
 | Engine | Cards | Edit your wallet in | Run |
 |---|---|---|---|
@@ -16,18 +42,6 @@ Use the ZIP named `cutlass-miner-v1.8.0-win-x64.zip`. GitHub's automatic source 
 | Quantus | RTX 30, 40, 50 | `config-quantus.json` | `mine-quantus.cmd` |
 | NOID | RTX 50 only | `config-noid.json` | `mine-noid.cmd` |
 
-Requires Windows 10 or 11 x64 and NVIDIA driver 580 or newer. Extract the entire ZIP and read the bundled README, including the GPU sharing instructions. Pearl qualification is ongoing. Its launchers supply the required `--experimental` flag. The Windows executable is unsigned.
+Verify the ZIP with `Get-FileHash .\cutlass-miner-v1.8.1-win-x64.zip -Algorithm SHA256` and compare with the linked checksum.
 
-This release adds automatic Pearl grid selection, Quantus recovery for dense scans, and optional pool overlap. Windows loopback checks covered Pearl and Quantus on an RTX 5080. Long-run pool performance remains unverified. No double-digit speedup is claimed.
-
-KawPow is no longer bundled. For Linux or Ravencoin, see [the older 1.4.5 release](https://github.com/liqdmetal/cutlass-miner-release/releases/tag/v1.4.5).
-
-Verify the ZIP in PowerShell with `Get-FileHash .\cutlass-miner-v1.8.0-win-x64.zip -Algorithm SHA256`. The expected SHA-256 is
-
-```text
-46adaa8900f7f3414fbe00cb2ba1b292415afce395900153922eba303dc8fca4
-```
-
-See [LICENSE.txt](https://github.com/liqdmetal/cutlass-miner-release/blob/main/LICENSE-v1.8.0.txt) and THIRD-PARTY-NOTICES.txt in the package for redistribution terms.
-
-[Website](https://cutlass.cc/) | [Archived setup guide](README-legacy.md) | [Mining OS guide](HIVEOS.md)
+See [v1.8.1 license](LICENSE-v1.8.1.txt) and the bundled third-party notices. [Website](https://cutlass.cc/) ? [Archived setup guide](README-legacy.md)
