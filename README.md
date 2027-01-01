@@ -4,17 +4,17 @@
 
 # Cutlass Miner v1.8.1
 
-NVIDIA RTX 30, 40 and 50 series ? Closed source ? 2% developer fee
+NVIDIA RTX 30, 40 and 50 series | Closed source | 2% developer fee
 
 | Platform | Download | Verify |
 |---|---|---|
 | Windows x64 | [cutlass-miner-v1.8.1-win-x64.zip](https://github.com/liqdmetal/cutlass-miner-release/releases/download/v1.8.1/cutlass-miner-v1.8.1-win-x64.zip) | [SHA-256](https://github.com/liqdmetal/cutlass-miner-release/releases/download/v1.8.1/cutlass-miner-v1.8.1-win-x64.zip.sha256) |
-| Linux x86_64 | [cutlass-miner-v1.8.1-linux-x86_64.tar.gz](https://github.com/liqdmetal/cutlass-miner-release/releases/download/v1.8.1/cutlass-miner-v1.8.1-linux-x86_64.tar.gz) | [SHA-256](https://github.com/liqdmetal/cutlass-miner-release/releases/download/v1.8.1/cutlass-miner-v1.8.1-linux-x86_64.tar.gz.sha256) |
-| HiveOS custom miner | [cutlassminer-1.8.1.tar.gz](https://github.com/liqdmetal/cutlass-miner-release/releases/download/v1.8.1/cutlassminer-1.8.1.tar.gz) | [SHA-256](https://github.com/liqdmetal/cutlass-miner-release/releases/download/v1.8.1/cutlassminer-1.8.1.tar.gz.sha256) |
+| Linux x86_64 preview | [cutlass-miner-v1.8.1-linux-x86_64.tar.gz](https://github.com/liqdmetal/cutlass-miner-release/releases/download/v1.8.1/cutlass-miner-v1.8.1-linux-x86_64.tar.gz) | [SHA-256](https://github.com/liqdmetal/cutlass-miner-release/releases/download/v1.8.1/cutlass-miner-v1.8.1-linux-x86_64.tar.gz.sha256) |
+| HiveOS custom miner preview | [cutlassminer-1.8.1.tar.gz](https://github.com/liqdmetal/cutlass-miner-release/releases/download/v1.8.1/cutlassminer-1.8.1.tar.gz) | [SHA-256](https://github.com/liqdmetal/cutlass-miner-release/releases/download/v1.8.1/cutlassminer-1.8.1.tar.gz.sha256) |
 
 **Linux and HiveOS require x86_64, glibc 2.39 or newer and a CUDA 13.4-compatible NVIDIA driver.** Check with `getconf GNU_LIBC_VERSION`. Older HiveOS images will need an OS upgrade. These are preview builds with Pearl d4 and Quantus. They passed packaging and CLI checks. Live Linux GPU mining and a physical HiveOS rig remain unverified.
 
-[HiveOS flight sheet setup](https://github.com/liqdmetal/cutlass-miner-release/blob/main/HIVEOS.md) ? [All releases](https://github.com/liqdmetal/cutlass-miner-release/releases)
+[HiveOS flight sheet setup](https://github.com/liqdmetal/cutlass-miner-release/blob/main/HIVEOS.md) | [Release notes](https://github.com/liqdmetal/cutlass-miner-release/releases/tag/v1.8.1)
 
 Choose the binary archive above. The automatic GitHub source archives contain only the public documentation and branding.
 
@@ -44,4 +44,4 @@ Extract the entire ZIP on Windows 10 or 11 x64 with NVIDIA driver 580 or newer. 
 
 Verify the ZIP with `Get-FileHash .\cutlass-miner-v1.8.1-win-x64.zip -Algorithm SHA256` and compare with the linked checksum.
 
-See [v1.8.1 license](LICENSE-v1.8.1.txt) and the bundled third-party notices. [Website](https://cutlass.cc/) ? [Archived setup guide](README-legacy.md)
+See [v1.8.1 license](LICENSE-v1.8.1.txt) and the bundled third-party notices. [Website](https://cutlass.cc/)
